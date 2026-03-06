@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Countdown Timer</title>
+
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        font-family: Arial;
+        color: white;
+      }
+
+      .container {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.4);
+        padding: 40px;
+        border-radius: 15px;
+      }
+
+      #time {
+        font-size: 70px;
+        margin: 20px;
+      }
+
+      input {
+        width: 70px;
+        padding: 10px;
+        margin: 5px;
+        font-size: 18px;
+        text-align: center;
+        border-radius: 6px;
+        border: none;
+      }
+
+      button {
+        padding: 10px 25px;
+        margin: 8px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .start {
+        background: #00c853;
+        color: white;
+      }
+      .stop {
+        background: #d50000;
+        color: white;
+      }
+      .reset {
+        background: #2962ff;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 id="time">00:00:00</h1>
+
+      <div>
+        <input type="number" id="hours" placeholder="Soat" />
+        <input type="number" id="minutes" placeholder="Min" />
+        <input type="number" id="seconds" placeholder="Sec" />
+      </div>
+
+      <button class="start" onclick="startTimer()">Start</button>
+      <button class="stop" onclick="stopTimer()">Stop</button>
+      <button class="reset" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <script>
+      let timer;
+      let totalSeconds = 0;
+
+      function startTimer() {
+        let h = parseInt(document.getElementById("hours").value) || 0;
+        let m = parseInt(document.getElementById("minutes").value) || 0;
+        let s = parseInt(document.getElementById("seconds").value) || 0;
+
+        totalSeconds = h * 3600 + m * 60 + s;
+
+        timer = setInterval(function () {
+          if (totalSeconds <= 0) {
+            clearInterval(timer);
+            alert("Vaqt tugadi!");
+            return;
+          }
+
+          totalSeconds--;
+
+          let hours = Math.floor(totalSeconds / 3600);
+          let minutes = Math.floor((totalSeconds % 3600) / 60);
+          let seconds = totalSeconds % 60;
+
+          document.getElementById("time").innerText =
+            String(hours).padStart(2, "0") +
+            ":" +
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+        }, 1000);
+      }
+
+      function stopTimer() {
+        clearInterval(timer);
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        totalSeconds = 0;
+        document.getElementById("time").innerText = "00:00:00";
+      }
+    </script>
+  </body>
+</html>
